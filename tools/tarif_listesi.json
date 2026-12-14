@@ -1,0 +1,256 @@
+{
+ "_aciklama": "Statik tarif sayfası üretilecek tarifler. 'uretilen' listesindekiler tools/tarif_sayfalari_uret.py ile recipes.csv'den üretilir; 'elle' listesindekiler elle hazırlanmıştır, betik onlara dokunmaz. kaydetme_bin: Instagram kaydetme sayısı (bin, aşağı yuvarlanmış), sayfada 'X binden fazla kez kaydedildi' olarak görünür; 0 ise gösterilmez.",
+ "elle": [
+  {
+   "slug": "ayva-tatlisi",
+   "baslik": "Fırında Ayva Tatlısı",
+   "sc_listesi": [
+    "DVi6dU3jBbT"
+   ]
+  },
+  {
+   "slug": "ispanakli-gul-boregi",
+   "baslik": "Ispanaklı Gül Böreği",
+   "sc_listesi": [
+    "C14cnUkIM7t",
+    "DPgaNhpjG49"
+   ]
+  },
+  {
+   "slug": "peynirli-borek",
+   "baslik": "2 Yufkadan Peynirli Börek",
+   "sc_listesi": [
+    "DdHIEIrK56e"
+   ]
+  },
+  {
+   "slug": "kagitta-mantarli-pastirma",
+   "baslik": "Kağıtta Mantarlı Pastırma",
+   "sc_listesi": [
+    "DVL0v8WDMHx"
+   ]
+  }
+ ],
+ "uretilen": [
+  {
+   "sc": "C3Ig-fHIPjS",
+   "slug": "enginar-pate",
+   "baslik": "Enginar Pate",
+   "diger_paylasimlar": [
+    "DW1ZiBGjHw9"
+   ],
+   "kaydetme_bin": 32
+  },
+  {
+   "sc": "ChpRM7SI1BG",
+   "slug": "semizotlu-enginar",
+   "baslik": "Semizotlu Enginar",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 19
+  },
+  {
+   "sc": "DKJsJgaIkls",
+   "slug": "firinda-pancar-keci-peyniri-ezmeli",
+   "baslik": "Fırında Pancar, Keçi Peyniri Ezmeli",
+   "diger_paylasimlar": [
+    "DWB5LxvjMTF"
+   ],
+   "kaydetme_bin": 12
+  },
+  {
+   "sc": "C5NzbvprfFv",
+   "slug": "taze-bakla-fava",
+   "baslik": "Taze Bakla Fava",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 10
+  },
+  {
+   "sc": "CnCeZ3OLO73",
+   "slug": "pazili-rulo-borek",
+   "baslik": "Pazılı Rulo Börek",
+   "diger_paylasimlar": [
+    "DU3QsyIjIdv"
+   ],
+   "kaydetme_bin": 9
+  },
+  {
+   "sc": "CoH-cAUMkEN",
+   "slug": "firinda-butun-kereviz",
+   "baslik": "Fırında Bütün Kereviz",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 7
+  },
+  {
+   "sc": "CeiU0zvMM3h",
+   "slug": "karabugday-salatali-izgara-enginar",
+   "baslik": "Karabuğday Salatalı Izgara Enginar",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 6
+  },
+  {
+   "sc": "DNp9oZyM_Dt",
+   "slug": "gnocchi",
+   "baslik": "Gnocchi",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 6
+  },
+  {
+   "sc": "CfyjlKmutVF",
+   "slug": "deniz-borulcesi",
+   "baslik": "Deniz Börülcesi",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 5
+  },
+  {
+   "sc": "Clqr9jKoINm",
+   "slug": "zeytinyagli-ayvali-kereviz",
+   "baslik": "Zeytinyağlı Ayvalı Kereviz",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 5
+  },
+  {
+   "sc": "CiewrKCOS_-",
+   "slug": "pazili-enginar",
+   "baslik": "Pazılı Enginar",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 5
+  },
+  {
+   "sc": "CuhM1aRtrZJ",
+   "slug": "kopoglu",
+   "baslik": "Köpoğlu",
+   "diger_paylasimlar": [
+    "DPydd2BDLD8"
+   ],
+   "kaydetme_bin": 5
+  },
+  {
+   "sc": "DNN4WD-oZhk",
+   "slug": "melenzane",
+   "baslik": "Melenzane",
+   "diger_paylasimlar": [
+    "DbqNKrNsldR"
+   ],
+   "kaydetme_bin": 4
+  },
+  {
+   "sc": "Css1ytKN1Gw",
+   "slug": "kuskonmazli-enginar",
+   "baslik": "Kuşkonmazlı Enginar",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 3
+  },
+  {
+   "sc": "DOgXjUGjBgm",
+   "slug": "kuzu-kulbasti",
+   "baslik": "Kuzu Külbastı",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 3
+  },
+  {
+   "sc": "CsJadLooyW9",
+   "slug": "bakla-bezelyeli-enginar",
+   "baslik": "Baklalı Bezelyeli Enginar",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 3
+  },
+  {
+   "sc": "CjDcGqbLwKQ",
+   "slug": "pancarli-enginar",
+   "baslik": "Pancarlı Enginar",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 3
+  },
+  {
+   "sc": "ClToS5aogCP",
+   "slug": "balkabakli-pancarli-kinoa-salatasi",
+   "baslik": "Balkabaklı ve Pancarlı Kinoa Salatası",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 3
+  },
+  {
+   "sc": "CmPEjEYIVao",
+   "slug": "kanatimsi-karnabahar",
+   "baslik": "Kanatımsı Karnabahar",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 3
+  },
+  {
+   "sc": "CvFVKTAoy5p",
+   "slug": "citir-kabak",
+   "baslik": "Çıtır Kabak",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 2
+  },
+  {
+   "sc": "C68tcyHISwh",
+   "slug": "lor-peynirli-kuskonmaz",
+   "baslik": "Lor Peynirli Kuşkonmaz",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 2
+  },
+  {
+   "sc": "DOEI5JRDDfe",
+   "slug": "seftalili-erikli-crumble",
+   "baslik": "Şeftalili Erikli Crumble",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 2
+  },
+  {
+   "sc": "Cm_557GjwY2",
+   "slug": "bal-kabakli-borulce",
+   "baslik": "Bal Kabaklı Börülce",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 2
+  },
+  {
+   "sc": "C7g4-14oWm5",
+   "slug": "kabak-cicegi-dolmasi",
+   "baslik": "Kabak Çiçeği Dolması",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 2
+  },
+  {
+   "sc": "DQUOUygjE8q",
+   "slug": "zerdecalli-tavuk-corbasi",
+   "baslik": "Zerdeçallı Tavuk Çorbası",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 2
+  },
+  {
+   "sc": "DM71_35I7L2",
+   "slug": "patlican-rulo",
+   "baslik": "Patlıcan Rulo",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 2
+  },
+  {
+   "sc": "CfblPm5J0zH",
+   "slug": "dondurucu-icin-kofte",
+   "baslik": "Dondurucu İçin Köfte",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 2
+  },
+  {
+   "sc": "C47_eZqIThS",
+   "slug": "caglali-cacik",
+   "baslik": "Çağlalı Cacık",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 2
+  },
+  {
+   "sc": "DV_T4bEDChh",
+   "slug": "patatesli-borek",
+   "baslik": "Patatesli Börek",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 1
+  },
+  {
+   "sc": "DVObTiEDEHH",
+   "slug": "cokertme-kebabi",
+   "baslik": "Çökertme Kebabı",
+   "diger_paylasimlar": [],
+   "kaydetme_bin": 1
+  }
+ ]
+}

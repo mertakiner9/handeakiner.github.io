@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://handeakiner.com/sitemap.xml

@@ -3,7 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hande Akıner | Chef & Food Stylist</title>
+    <title>Hande Akıner | Şef, Tarif Geliştirici ve Food Stylist</title>
+    <meta name="description" content="Hande Akıner: şef, tarif geliştirici ve food stylist. Mevsimsel ev yemekleri, zeytinyağlılar ve börekler; haftalık Mevsim Sofrası menüleri ve pazar listeleri; marka ve yayınlar için food styling.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Hande Akıner",
+      "url": "https://handeakiner.com/",
+      "jobTitle": "Şef, Tarif Geliştirici ve Food Stylist",
+      "email": "mailto:handeakiner@gmail.com",
+      "sameAs": [
+        "https://www.instagram.com/handeakiner/"
+      ],
+      "knowsAbout": ["Türk mutfağı", "Mevsimsel yemekler", "Zeytinyağlılar", "Börek", "Food styling", "Tarif geliştirme"]
+    }
+    </script>
+    <link rel="canonical" href="https://handeakiner.com/">
 
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-VBZF5ME1W7"></script>
@@ -868,6 +884,21 @@
             font-weight: 500;
             transition: gap 0.3s ease;
         }
+
+        .recipe-page-link { margin-right: 1rem; }
+
+        /* Öne çıkan tarifler: JS'siz düz bağlantılar (botlar için de) */
+        .one-cikan-tarifler {
+            margin: 2.5rem auto 0;
+            max-width: 900px;
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 2.1;
+            color: var(--deep-brown);
+        }
+        .one-cikan-tarifler strong { font-weight: 500; margin-right: 0.35rem; }
+        .one-cikan-tarifler a { color: var(--gold); text-decoration: none; white-space: nowrap; }
+        .one-cikan-tarifler a:hover { text-decoration: underline; }
 
         .recipe-link:hover {
             gap: 0.75rem;
@@ -1786,6 +1817,20 @@
                 <div class="spinner"></div>
                 <p>Tarifler yükleniyor...</p>
             </div>
+
+            <!-- Botlar ve JS kapalı tarayıcılar için düz bağlantılar (JavaScript'e bağlı değil) -->
+            <div class="one-cikan-tarifler" role="navigation" aria-label="Öne çıkan tarifler">
+              <strong>Öne çıkan tarifler:</strong>
+              <a href="/tarif/ayva-tatlisi/">Fırında ayva tatlısı</a> ·
+              <a href="/tarif/ispanakli-gul-boregi/">Ispanaklı gül böreği</a> ·
+              <a href="/tarif/peynirli-borek/">Peynirli börek</a> ·
+              <a href="/tarif/kagitta-mantarli-pastirma/">Kağıtta mantarlı pastırma</a> ·
+              <a href="/mevsim/kasim/">Kasım mutfağı</a> ·
+              <a href="/mevsim/ekim/">Ekim mutfağı</a> ·
+              <a href="/food-styling/">Food styling</a> ·
+              <a href="/mevsim-sofrasi/">Mevsim Sofrası</a> ·
+              <a href="/tarif/">Tüm tarif sayfaları</a>
+            </div>
         </div>
     </section>
 
@@ -1919,6 +1964,7 @@
 
     <!-- Papa Parse CSV Library -->
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="tarif/sayfalar.js"></script>
 
     <script>
         // SVG ikonları
@@ -2337,6 +2383,13 @@
                 linkHtml = `<span class="no-link-notice">Arşiv içeriği</span>`;
             }
 
+            // Statik tarif sayfası varsa (tools/tarif_sayfalari_uret.py) karttan bağlantı ver
+            const scMatch = (recipe.link || '').match(/\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/);
+            const tarifSayfasi = (scMatch && window.TARIF_SAYFALARI) ? window.TARIF_SAYFALARI[scMatch[1]] : null;
+            if (tarifSayfasi) {
+                linkHtml = `<a href="${tarifSayfasi}" class="recipe-link recipe-page-link" onclick="gtag('event', 'recipe_page_click', {recipe_title: '${safeTitle.replace(/'/g,"\\'")}'});">Tarif sayfası ${icons.arrow}</a> ` + linkHtml;
+            }
+
             const pazarKeyVal = pazarKey(recipe);
             const pazarEklendi = pazarIcindeMi(pazarKeyVal);
             const pazarBtnHtml = `<button class="pazar-ekle-btn${pazarEklendi ? ' eklendi' : ''}" data-key="${escapeHtml(pazarKeyVal)}" onclick="pazarEkleCikar('${pazarKeyVal.replace(/'/g,"\\'")}')">${pazarEklendi ? icons.check + ' Listede' : icons.plus + ' Pazar Listesine Ekle'}</button>`;
@@ -2349,7 +2402,7 @@
                             ${sourceIcon}
                             <span>${sourceLabel}</span>
                         </div>
-                        <h3 class="recipe-title">${highlightText(recipe.title || '', 80)}</h3>
+                        <h3 class="recipe-title">${tarifSayfasi ? `<a href="${tarifSayfasi}" style="color:inherit;text-decoration:none">${highlightText(recipe.title || '', 80)}</a>` : highlightText(recipe.title || '', 80)}</h3>
                         <p class="recipe-date">${formatDate(recipe.date)}</p>
                         <div class="recipe-desc">${highlightText(shortDesc)}</div>
                         ${needsExpand ? `<div class="recipe-desc-full">${highlightText(desc)}</div>
