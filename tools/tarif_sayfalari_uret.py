@@ -242,6 +242,9 @@ def main():
         if not a or len(a["gruplar"]) == 0 or len(a["adimlar"]) < 2:
             hatalar.append(f"{t['sc']} ({t['baslik']}): malzeme/adım ayrıştırılamadı")
             continue
+        for g in a["gruplar"]:  # tarif adı malzeme satırına karışmışsa at
+            g["satir"] = [x for x in g["satir"] if x.casefold() != t["baslik"].casefold()]
+        a["gruplar"] = [g for g in a["gruplar"] if g["satir"]]
         if a["blok_sayisi"] > 1:
             hatalar.append(f"{t['sc']} ({t['baslik']}): caption'da birden fazla tarif var, yalnızca ilki alındı")
         if kesik_mi(satir["Açıklama"]):
