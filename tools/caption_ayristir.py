@@ -23,6 +23,7 @@ def etiketsiz(s):
 
 # Instagram'a özgü, sitede anlamsız kalan cümleler (video, hikâye, link, anket, kaydet...)
 IG_RE = re.compile(r"\b(video\w*|hikaye\w*|hikâye\w*|link\w*|anket\w*|kaydet\w*|kaydedin\w*|takip ed\w*|yorum\w*|ka[yi]dırın)", re.I)
+EMOJI_RE = re.compile(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]")
 HARF_RE = re.compile(r"[A-Za-zÇĞİÖŞÜçğıöşü]")
 
 
@@ -126,6 +127,23 @@ def ayristir(caption):
                 if s:
                     gruplar[-1]["satir"].append(s)
         j += 1
+    # malzeme satırı olmayanları ayıkla: emojili satırlar (giriş cümlesi, "Hazırlık👇") atılır,
+    # rakamsız uzun satırlar (açıklama cümlesi) nota taşınır
+    ek_notlar = []
+    for g in gruplar:
+        if g["ad"].replace("İ", "i").replace("I", "ı").casefold() in ("önemli", "not", "notlar", "ek bilgi", "püf noktası", "ipucu"):
+            ek_notlar += g["satir"]  # "ÖNEMLİ:" gibi başlıklı bloklar malzeme değil, nottur
+            g["satir"] = []
+            continue
+        yeni = []
+        for x in g["satir"]:
+            if EMOJI_RE.search(x):
+                continue
+            if len(x.split()) > 10 and not re.search(r"\d|[½⅓⅔¼¾]", x):
+                ek_notlar.append(x)
+                continue
+            yeni.append(x)
+        g["satir"] = yeni
     gruplar = [g for g in gruplar if g["satir"]]
 
     # adımlar (alt başlıklı adım blokları da olabilir: "Sosu için;" ardından * satırları)
@@ -164,7 +182,7 @@ def ayristir(caption):
             j += 1
     # notlar: anlatım satırı olmayanları ve 4 kelimeden kısa kalıntıları ("Servis tabağı", "Sevgiler.") at
     notlar = [ig_cumlelerini_at(re.sub(r"^[*✍️\s]+", "", x).strip()) for x in notlar]
-    notlar = [x for x in notlar if yazi_mi(x) and len(x.split()) > 4]
+    notlar = [x for x in ek_notlar if yazi_mi(x)] + [x for x in notlar if yazi_mi(x) and len(x.split()) > 4]
     hashtags = re.findall(r"#(\w+)", str(caption or ""))
     return {
         "baslik": baslik,
